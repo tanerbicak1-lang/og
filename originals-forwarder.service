@@ -1,0 +1,20 @@
+[Unit]
+Description=Telegram Originals Forwarder
+After=network.target
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/opt/og
+ExecStart=/opt/og/.venv/bin/python main.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Dosya yazma izinlerini açıkça ver
+ProtectSystem=false
+ReadWritePaths=/opt/og
+
+[Install]
+WantedBy=multi-user.target
